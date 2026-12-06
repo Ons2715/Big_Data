@@ -1,18 +1,18 @@
 package tn.fst.wordcount;
 
-import org.apache.hadoop. io.IntWritable;
-import org.apache.hadoop. io. Text;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.Reducer;
-import java. io. IOException;
-import java. util. Iterator;
-public class AppReducer extends Reducer<Text, Iterable<IntWritable>, Text, IntWritable> {
-    protected void reduce(Text word, Iterable<Iterable<IntWritable>> value, Context context) throws
-            IOException, InterruptedException {
-        Iterator iterator = value.iterator();
+import java.io.IOException;
+
+public class AppReducer extends Reducer<Text, IntWritable, Text, IntWritable> {
+    @Override
+    protected void reduce(Text word, Iterable<IntWritable> values, Context context)
+            throws IOException, InterruptedException {
         int count = 0;
-        while (iterator.hasNext()) {
-            IntWritable i = (IntWritable) iterator.next();
-            count += i.get(); // count++;
+        for (IntWritable i : values) {
+            count += i.get();
         }
         context.write(word, new IntWritable(count));
-    }}
+    }
+}
